@@ -17,6 +17,10 @@ function App() {
     const script = document.createElement("script");
     script.src = "https://www.youtube.com/iframe_api";
     document.head.appendChild(script);
+    // const CCscript = document.createElement("script");
+    // CCscript.src =
+    //   "https://unpkg.com/ccapture.js@1.1.0/build/CCapture.all.min.js";
+    // document.head.appendChild(CCscript);
 
     script.onload = () => {
       // Initialize the player once the script is loaded
