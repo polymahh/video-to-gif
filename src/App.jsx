@@ -4,7 +4,8 @@ import React, { useEffect, useState } from "react";
 // import VideoPlayer from "./components/VideoPlayer";
 import Controls from "./components/Controls";
 import YTPlayer from "./components/YTPlayer";
-import VideoPreview from "./components/VideoPreview";
+// import VideoPreview from "./components/VideoPreview";
+// import VideoJs from "./components/VideoPreview/videojs";
 
 function App() {
   const [isready, setIsready] = useState(false);
@@ -17,10 +18,6 @@ function App() {
     const script = document.createElement("script");
     script.src = "https://www.youtube.com/iframe_api";
     document.head.appendChild(script);
-    // const CCscript = document.createElement("script");
-    // CCscript.src =
-    //   "https://unpkg.com/ccapture.js@1.1.0/build/CCapture.all.min.js";
-    // document.head.appendChild(CCscript);
 
     script.onload = () => {
       // Initialize the player once the script is loaded
@@ -31,15 +28,10 @@ function App() {
   return (
     <div className=" ">
       <div className="w-[580px] m-auto">
+        <input placeholder="Video URL e.g. https://www.youtube.com/watch?v=MtN1YnoL46Q" />
+        <button>Convert</button>
         <YTPlayer videoId={"QkWOaqGn9Vg"} isready={isready} />
         <Controls setStart={setStart} setDuration={setDuration} />
-        {isready ? (
-          <VideoPreview
-            videoId={"QkWOaqGn9Vg"}
-            start={start}
-            duration={duration}
-          />
-        ) : null}
       </div>
     </div>
   );

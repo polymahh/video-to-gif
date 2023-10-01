@@ -1,10 +1,10 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
 const VideoPreview = ({ videoId, start, duration }) => {
   const [vidId, setVidId] = useState(videoId);
   const [isMounted, setIsMounted] = useState(false);
   const [player, setPlayer] = useState(null);
-  const canvasRef = useRef(null);
+  // const canvasRef = useRef(null);
 
   const resetVideo = () => {
     setVidId("");
@@ -44,41 +44,40 @@ const VideoPreview = ({ videoId, start, duration }) => {
 
     setPlayer(newPlayer);
   };
-  const recordedChunks = [];
+  // const recordedChunks = [];
   const record = () => {
     const options = { mimeType: "video/webm; codecs=vp9" };
-
     const playbackElement = document.querySelector("#player-preview video");
     const captureStream = playbackElement.captureStream(24);
     const mediaRecorder = new MediaRecorder(captureStream, options);
-    mediaRecorder.ondataavailable = handleDataAvailable;
+    // mediaRecorder.ondataavailable = handleDataAvailable;
     mediaRecorder.start();
   };
 
-  function handleDataAvailable(event) {
-    console.log("data-available");
-    if (event.data.size > 0) {
-      recordedChunks.push(event.data);
-      console.log(recordedChunks);
-      download();
-    } else {
-      // …
-    }
-  }
+  // function handleDataAvailable(event) {
+  //   console.log("data-available");
+  //   if (event.data.size > 0) {
+  //     recordedChunks.push(event.data);
+  //     console.log(recordedChunks);
+  //     download();
+  //   } else {
+  //     // …
+  //   }
+  // }
 
-  function download() {
-    const blob = new Blob(recordedChunks, {
-      type: "video/webm",
-    });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    document.body.appendChild(a);
-    a.style = "display: none";
-    a.href = url;
-    a.download = "test.webm";
-    a.click();
-    window.URL.revokeObjectURL(url);
-  }
+  // function download() {
+  //   const blob = new Blob(recordedChunks, {
+  //     type: "video/webm",
+  //   });
+  //   const url = URL.createObjectURL(blob);
+  //   const a = document.createElement("a");
+  //   document.body.appendChild(a);
+  //   a.style = "display: none";
+  //   a.href = url;
+  //   a.download = "test.webm";
+  //   a.click();
+  //   window.URL.revokeObjectURL(url);
+  // }
 
   useEffect(() => {
     console.log(vidId);
@@ -88,14 +87,16 @@ const VideoPreview = ({ videoId, start, duration }) => {
   }, [isMounted, vidId]);
 
   return (
-    <>
+    <div id="wrapper" className="relative">
       <div>
         <button onClick={handlePreview}>Preview</button>
       </div>
       <div className="h-10 bg-white w-full pb-10"></div>
-      <div id="player-preview" ref={canvasRef}></div>
+
+      <div id="player-preview"></div>
+
       <div>{isMounted && <button onClick={record}>record</button>}</div>
-    </>
+    </div>
   );
 };
 

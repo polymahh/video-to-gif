@@ -13,6 +13,7 @@
     "react-scripts": "^5.0.1",
     "video.js": "^8.5.2",
     "videojs-contrib-quality-levels": "^4.0.0",
+    "videojs-record": "^4.6.0",
     "videojs-youtube": "^3.0.1",
     "web-vitals": "^2.1.4",
     "webm-writer": "^1.0.0"
